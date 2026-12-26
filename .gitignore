@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+*.tsbuildinfo
+
+# Environment / secrets (keep example file)
+.env*
+!.env.example
+
+# Vercel project link
+.vercel/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
