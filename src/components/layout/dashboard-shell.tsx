@@ -142,7 +142,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
           <div>
             <p className="text-sm font-semibold leading-none">amer-porichoi</p>
-            <p className="text-[10px] text-blue-200 mt-1">HRMS Suite</p>
+            <p className="text-[10px] text-blue-200 mt-1">Embroidery HRMS</p>
           </div>
         </Link>
         <button
@@ -242,7 +242,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </h1>
               <p className="text-[11px] text-[hsl(var(--muted-foreground))] hidden sm:block">
                 {isAdmin
-                  ? "HR & Administration Control Center"
+                  ? "Embroidery Studio Control Center"
                   : "Employee Self-Service Portal"}
               </p>
             </div>

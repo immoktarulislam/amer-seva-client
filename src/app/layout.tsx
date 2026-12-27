@@ -6,9 +6,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "amer-porichoi — Enterprise HRMS & Payroll",
+  title: "amer-porichoi — Embroidery & Fashion Design HRMS",
   description:
-    "amer-porichoi is a production-ready Human Resource Management System for employees, attendance, overtime, holidays, payroll, and self-service.",
+    "amer-porichoi is a production-ready HRMS for embroidery and fashion design studios — khaka artists, attendance, overtime, holidays, payroll, and employee self-service.",
 };
 
 export default function RootLayout({

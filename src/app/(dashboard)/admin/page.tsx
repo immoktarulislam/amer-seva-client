@@ -116,7 +116,7 @@ export default function AdminDashboardPage() {
     );
   }
 
-  const currency = data.companySettings.currency || "USD";
+  const currency = data.companySettings.currency || "BDT";
   const kpiCards = [
     {
       label: "Total Employees",

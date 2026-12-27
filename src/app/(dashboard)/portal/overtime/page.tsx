@@ -13,10 +13,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import { useCompanyCurrency } from "@/hooks/use-company-currency";
 import { formatCurrency, formatMinutes } from "@/lib/utils";
 import type { OvertimeRecord } from "@/types";
 
 export default function PortalOvertimePage() {
+  const currency = useCompanyCurrency();
+  const money = (amount: number) => formatCurrency(amount, currency);
   const [items, setItems] = useState<OvertimeRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -63,7 +66,7 @@ export default function PortalOvertimePage() {
                   <TableCell>{formatMinutes(ot.approvedMinutes)}</TableCell>
                   <TableCell>{ot.rateMultiplier}x</TableCell>
                   <TableCell className="font-semibold">
-                    {formatCurrency(ot.amount)}
+                    {money(ot.amount)}
                   </TableCell>
                   <TableCell>
                     <Badge

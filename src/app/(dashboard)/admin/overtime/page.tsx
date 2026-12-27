@@ -16,10 +16,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import { useCompanyCurrency } from "@/hooks/use-company-currency";
 import { formatCurrency, formatMinutes } from "@/lib/utils";
 import type { OvertimeRecord } from "@/types";
 
 export default function AdminOvertimePage() {
+  const currency = useCompanyCurrency();
+  const money = (amount: number) => formatCurrency(amount, currency);
   const [items, setItems] = useState<OvertimeRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -97,10 +100,10 @@ export default function AdminOvertimePage() {
                     <TableCell>{formatMinutes(ot.calculatedMinutes)}</TableCell>
                     <TableCell>{formatMinutes(ot.approvedMinutes)}</TableCell>
                     <TableCell className="text-xs">
-                      {formatCurrency(ot.hourlyRateSnapshot)} × {ot.rateMultiplier}x
+                      {money(ot.hourlyRateSnapshot)} × {ot.rateMultiplier}x
                     </TableCell>
                     <TableCell className="font-semibold">
-                      {formatCurrency(ot.amount)}
+                      {money(ot.amount)}
                     </TableCell>
                     <TableCell>
                       <Badge

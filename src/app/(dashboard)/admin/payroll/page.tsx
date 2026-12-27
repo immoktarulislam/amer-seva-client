@@ -19,6 +19,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import { useCompanyCurrency } from "@/hooks/use-company-currency";
 import { formatCurrency, MONTH_NAMES } from "@/lib/utils";
 import type { PayrollMethod, PayrollRecord } from "@/types";
 
@@ -119,6 +120,8 @@ export default function AdminPayrollPage() {
   }
 
   const totalNet = payrolls.reduce((sum, p) => sum + p.netSalary, 0);
+  const currency = useCompanyCurrency();
+  const money = (amount: number) => formatCurrency(amount, currency);
 
   return (
     <div className="space-y-6">
@@ -130,7 +133,7 @@ export default function AdminPayrollPage() {
           </p>
         </div>
         <div className="rounded-lg bg-[#0F294A] text-white px-4 py-2 text-sm font-semibold">
-          Total Net Payroll: {formatCurrency(totalNet)}
+          Total Net Payroll: {money(totalNet)}
         </div>
       </div>
 
@@ -227,12 +230,12 @@ export default function AdminPayrollPage() {
                       {p.attendanceSummary.payableDays}d /{" "}
                       {p.attendanceSummary.lateCount} lates
                     </TableCell>
-                    <TableCell>{formatCurrency(p.earnings.grossEarnings)}</TableCell>
+                    <TableCell>{money(p.earnings.grossEarnings)}</TableCell>
                     <TableCell className="text-red-600">
-                      -{formatCurrency(p.deductions.totalDeductions)}
+                      -{money(p.deductions.totalDeductions)}
                     </TableCell>
                     <TableCell className="font-bold">
-                      {formatCurrency(p.netSalary)}
+                      {money(p.netSalary)}
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-col gap-1">
@@ -315,27 +318,27 @@ export default function AdminPayrollPage() {
               <p>
                 Basic Monthly Salary:{" "}
                 <strong>
-                  {formatCurrency(selected.salarySnapshot.basicMonthlySalary)}
+                  {money(selected.salarySnapshot.basicMonthlySalary)}
                 </strong>{" "}
                 (Daily Rate:{" "}
-                {formatCurrency(selected.salarySnapshot.dailyRate)})
+                {money(selected.salarySnapshot.dailyRate)})
               </p>
               <p>
                 Attendance Salary:{" "}
                 <strong>
-                  {formatCurrency(selected.earnings.attendanceSalary)}
+                  {money(selected.earnings.attendanceSalary)}
                 </strong>{" "}
                 | Overtime:{" "}
-                <strong>{formatCurrency(selected.earnings.overtimePay)}</strong>
+                <strong>{money(selected.earnings.overtimePay)}</strong>
               </p>
               <p>
                 Late Deductions:{" "}
                 <strong>
-                  {formatCurrency(selected.deductions.lateDeductions)}
+                  {money(selected.deductions.lateDeductions)}
                 </strong>{" "}
                 | Absence Deductions:{" "}
                 <strong>
-                  {formatCurrency(selected.deductions.absenceDeductions)}
+                  {money(selected.deductions.absenceDeductions)}
                 </strong>
               </p>
             </div>

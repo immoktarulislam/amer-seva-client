@@ -367,7 +367,7 @@ export default function AdminEmployeesPage() {
           <div className="space-y-1">
             <Label>Employee ID (auto if blank)</Label>
             <Input
-              placeholder="e.g. SW-1010"
+              placeholder="e.g. AP-1010"
               value={form.employeeCode}
               onChange={(e) => setForm({ ...form, employeeCode: e.target.value })}
             />

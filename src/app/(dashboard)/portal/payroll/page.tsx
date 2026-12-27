@@ -16,10 +16,13 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import { useCompanyCurrency } from "@/hooks/use-company-currency";
 import { formatCurrency, MONTH_NAMES } from "@/lib/utils";
 import type { PayrollRecord, SalaryStructure } from "@/types";
 
 export default function PortalPayrollPage() {
+  const currency = useCompanyCurrency();
+  const money = (amount: number) => formatCurrency(amount, currency);
   const [structure, setStructure] = useState<SalaryStructure | null>(null);
   const [payrolls, setPayrolls] = useState<PayrollRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -66,7 +69,7 @@ export default function PortalPayrollPage() {
                 Basic Monthly Salary
               </p>
               <p className="text-lg font-bold mt-0.5">
-                {formatCurrency(structure.basicMonthlySalary)}
+                {money(structure.basicMonthlySalary)}
               </p>
             </div>
             <div>
@@ -75,7 +78,7 @@ export default function PortalPayrollPage() {
               </p>
               <p className="text-lg font-semibold text-emerald-600 mt-0.5">
                 +
-                {formatCurrency(
+                {money(
                   structure.allowances.reduce((a, b) => a + b.amount, 0)
                 )}
               </p>
@@ -86,7 +89,7 @@ export default function PortalPayrollPage() {
               </p>
               <p className="text-lg font-semibold text-red-600 mt-0.5">
                 -
-                {formatCurrency(
+                {money(
                   structure.fixedDeductions.reduce((a, b) => a + b.amount, 0)
                 )}
               </p>
@@ -136,12 +139,12 @@ export default function PortalPayrollPage() {
                       ? "Present-Day"
                       : "Late Deduction"}
                   </TableCell>
-                  <TableCell>{formatCurrency(p.earnings.grossEarnings)}</TableCell>
+                  <TableCell>{money(p.earnings.grossEarnings)}</TableCell>
                   <TableCell className="text-red-600">
-                    -{formatCurrency(p.deductions.totalDeductions)}
+                    -{money(p.deductions.totalDeductions)}
                   </TableCell>
                   <TableCell className="font-bold">
-                    {formatCurrency(p.netSalary)}
+                    {money(p.netSalary)}
                   </TableCell>
                   <TableCell>
                     <Badge
@@ -198,16 +201,16 @@ export default function PortalPayrollPage() {
             </div>
             <div className="flex justify-between">
               <span>Attendance / Base Salary</span>
-              <span>{formatCurrency(selected.earnings.attendanceSalary)}</span>
+              <span>{money(selected.earnings.attendanceSalary)}</span>
             </div>
             <div className="flex justify-between">
               <span>Overtime ({selected.earnings.overtimeHours} hrs)</span>
-              <span>{formatCurrency(selected.earnings.overtimePay)}</span>
+              <span>{money(selected.earnings.overtimePay)}</span>
             </div>
             <div className="flex justify-between">
               <span>Allowances & Bonuses</span>
               <span>
-                {formatCurrency(
+                {money(
                   selected.earnings.allowancesTotal +
                     selected.earnings.bonusesTotal
                 )}
@@ -215,13 +218,13 @@ export default function PortalPayrollPage() {
             </div>
             <div className="flex justify-between text-red-600">
               <span>Late Deductions ({selected.attendanceSummary.lateCount})</span>
-              <span>-{formatCurrency(selected.deductions.lateDeductions)}</span>
+              <span>-{money(selected.deductions.lateDeductions)}</span>
             </div>
             <div className="flex justify-between text-red-600">
               <span>Absence & Other Deductions</span>
               <span>
                 -
-                {formatCurrency(
+                {money(
                   selected.deductions.absenceDeductions +
                     selected.deductions.fixedDeductions +
                     selected.deductions.otherDeductionsTotal
@@ -230,7 +233,7 @@ export default function PortalPayrollPage() {
             </div>
             <div className="border-t border-[hsl(var(--border))] pt-2 flex justify-between text-base font-bold">
               <span>Net Salary</span>
-              <span>{formatCurrency(selected.netSalary)}</span>
+              <span>{money(selected.netSalary)}</span>
             </div>
           </div>
         )}

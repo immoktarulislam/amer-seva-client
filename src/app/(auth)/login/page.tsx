@@ -21,8 +21,8 @@ const DEMO_ACCOUNTS = [
     password: "HrAdmin@12345",
   },
   {
-    label: "Employee (Alice)",
-    email: "alice@smartworkforce.io",
+    label: "Khaka Artist (Kutub)",
+    email: "kutub@smartworkforce.io",
     password: "Employee@12345",
   },
 ];
@@ -90,25 +90,25 @@ export default function LoginPage() {
           </div>
           <div>
             <p className="font-semibold text-lg leading-none">amer-porichoi</p>
-            <p className="text-xs text-blue-200 mt-1">Enterprise HRMS & Payroll</p>
+            <p className="text-xs text-blue-200 mt-1">Embroidery &amp; Fashion Design HRMS</p>
           </div>
         </div>
 
         <div className="space-y-6 max-w-md">
           <h1 className="text-4xl font-bold leading-tight">
-            Unified People Operations, Attendance & Payroll.
+            Khaka Studio, Embroidery &amp; Fashion Payroll.
           </h1>
           <p className="text-sm text-blue-100 leading-relaxed">
-            Manage employee lifecycles, server-verified shift attendance, overtime
-            approvals, dual-method payroll calculation, and employee self-service
-            with strict role-based privacy.
+            Manage khaka artists, embroidery production teams, fashion collections,
+            server-verified shift attendance, overtime approvals, dual-method payroll,
+            and employee self-service with strict role-based privacy.
           </p>
           <div className="grid grid-cols-2 gap-4 pt-2">
             <div className="rounded-xl bg-white/10 p-4">
               <ShieldCheck className="h-5 w-5 text-blue-200 mb-2" />
-              <p className="text-sm font-semibold">Strict Salary Privacy</p>
+              <p className="text-sm font-semibold">Khaka & Fashion Teams</p>
               <p className="text-xs text-blue-200 mt-1">
-                Server-enforced RBAC & ownership isolation
+                Sketchers, khaka artists & embroidery production staff
               </p>
             </div>
             <div className="rounded-xl bg-white/10 p-4">
@@ -122,7 +122,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-xs text-blue-200">
-          &copy; {new Date().getFullYear()} amer-porichoi HRMS. All rights reserved.
+          &copy; {new Date().getFullYear()} amer-porichoi Embroidery HRMS. All rights reserved.
         </p>
       </div>
 
