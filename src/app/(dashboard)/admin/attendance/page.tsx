@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Plus, X } from "lucide-react";
 import { toast } from "sonner";
+import { AttendanceReportDownload } from "@/components/shared/attendance-report-download";
 import { EmptyState, LoadingSkeleton } from "@/components/shared/states";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-client";
+import { DEC_2026_ATTENDANCE_REPORT } from "@/lib/attendance-reports";
 import { formatMinutes, formatTime } from "@/lib/utils";
 import type { AttendanceRecord, Employee } from "@/types";
 
@@ -119,10 +121,13 @@ export default function AdminAttendancePage() {
             Monitor daily check-ins, late arrivals, working hours, and correction requests
           </p>
         </div>
-        <Button size="sm" onClick={() => setManualOpen(true)}>
-          <Plus className="h-4 w-4 mr-1.5" />
-          Manual Attendance
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AttendanceReportDownload report={DEC_2026_ATTENDANCE_REPORT} />
+          <Button size="sm" onClick={() => setManualOpen(true)}>
+            <Plus className="h-4 w-4 mr-1.5" />
+            Manual Attendance
+          </Button>
+        </div>
       </div>
 
       <Card>
