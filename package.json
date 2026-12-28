@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
+    "verify:attendance-csv": "node scripts/verify-attendance-csv.mjs",
     "lint": "next lint"
   },
   "dependencies": {
