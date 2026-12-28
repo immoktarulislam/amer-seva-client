@@ -32,7 +32,7 @@ export default function AdminEmployeeDetailPage() {
     designation: "",
     departmentId: "",
     employmentStatus: "ACTIVE",
-    startTime: "09:00",
+    startTime: "10:00",
     endTime: "18:00",
     workingHoursPerDay: 8,
   });

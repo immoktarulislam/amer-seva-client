@@ -149,7 +149,7 @@ export default function PortalAttendancePage() {
                             variant="outline"
                             onClick={() => {
                               setSelected(r);
-                              setReqCheckIn("09:00");
+                              setReqCheckIn("10:00");
                               setReqCheckOut("18:00");
                             }}
                           >

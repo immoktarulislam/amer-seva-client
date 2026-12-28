@@ -51,7 +51,7 @@ export default function AdminEmployeesPage() {
     joiningDate: new Date().toISOString().slice(0, 10),
     employmentStatus: "ACTIVE",
     shiftName: "General Shift",
-    startTime: "09:00",
+    startTime: "10:00",
     endTime: "18:00",
     workingHoursPerDay: 8,
     basicMonthlySalary: 3500,
@@ -94,6 +94,11 @@ export default function AdminEmployeesPage() {
     e.preventDefault();
     setSubmitting(true);
     try {
+      const useDesignerDefault =
+        /designer/i.test(form.designation) &&
+        form.shiftName === "General Shift" &&
+        form.startTime === "10:00" &&
+        form.endTime === "18:00";
       await apiFetch("/api/employees", {
         method: "POST",
         body: JSON.stringify({
@@ -109,12 +114,14 @@ export default function AdminEmployeesPage() {
           departmentId: form.departmentId,
           joiningDate: form.joiningDate,
           employmentStatus: form.employmentStatus,
-          shift: {
-            name: form.shiftName,
-            startTime: form.startTime,
-            endTime: form.endTime,
-            workingHoursPerDay: Number(form.workingHoursPerDay),
-          },
+          shift: useDesignerDefault
+            ? undefined
+            : {
+                name: form.shiftName,
+                startTime: form.startTime,
+                endTime: form.endTime,
+                workingHoursPerDay: Number(form.workingHoursPerDay),
+              },
           basicMonthlySalary: Number(form.basicMonthlySalary),
           bankInfo: {
             bankName: form.bankName || undefined,

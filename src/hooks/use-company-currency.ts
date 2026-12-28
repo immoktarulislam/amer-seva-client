@@ -7,7 +7,7 @@ interface CompanySettingsCurrency {
   currency?: string;
 }
 
-export function useCompanyCurrency(fallback = "BDT") {
+export function useCompanyCurrency(fallback = "INR") {
   const [currency, setCurrency] = useState(fallback);
 
   useEffect(() => {

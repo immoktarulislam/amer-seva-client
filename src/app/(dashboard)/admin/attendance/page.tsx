@@ -34,7 +34,7 @@ export default function AdminAttendancePage() {
     employeeId: "",
     date: new Date().toISOString().slice(0, 10),
     status: "PRESENT",
-    checkInTime: "09:00",
+    checkInTime: "10:00",
     checkOutTime: "18:00",
     notes: "",
   });
