@@ -1,0 +1,52 @@
+# amer-porichoi — Client (Embroidery & Fashion Design HRMS)
+
+Next.js (App Router, TypeScript) front end for the **amer-porichoi** embroidery studio HRMS in Kolkata, West Bengal (IST `Asia/Kolkata`, currency INR).
+
+## Features
+
+- Admin workspace: dashboard, employees, attendance, biometric CSV import, leave, overtime, holidays, payroll, salary structures, settings, announcements, audit logs.
+- Employee self-service portal: attendance, leave, overtime, payroll/payslips, ID card PDF, profile photo, holidays.
+- Studio schedule support: default shift **10:00–18:00**, designer shift **11:00–19:00**, Sunday weekly off, Saturday duty **6–7 hours** (under 6 hours is marked late).
+- Attendance summary download: December 1–5, 2026 project attendance CSV for all 36 staff is linked from the admin dashboard and admin attendance page.
+
+## December 1–5, 2026 Attendance Summary CSV
+
+- File served by the app: `public/reports/attendance-summary-2026-12-01_to_2026-12-05.csv`
+- Admin download URL: `/reports/attendance-summary-2026-12-01_to_2026-12-05.csv`
+- 180 rows (36 employees × 5 days, Tue Dec 1 – Sat Dec 5, 2026), 18 columns: employee code, name, department, designation, date, day, shift, check-in/check-out (IST), worked minutes/hours, status, lateness, early departure and overtime minutes.
+- Report metadata lives in `src/lib/attendance-reports.ts`; the download UI is `src/components/shared/attendance-report-download.tsx`.
+- Validate the committed CSV with `npm run verify:attendance-csv`.
+
+## Local Development
+
+```bash
+cp .env.example .env.local
+npm install --legacy-peer-deps
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+Environment variables (`.env.local`):
+
+```bash
+NEXT_PUBLIC_API_ORIGIN=http://localhost:5000
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+## Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start Next.js dev server on port 3000 |
+| `npm run build` | Production build |
+| `npm run start` | Start production server on port 3000 |
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
+| `npm run verify:attendance-csv` | Validate the Dec 1–5 attendance summary CSV asset |
+
+## Live Deployment
+
+- App: https://amer-porichoi-studio.vercel.app
+- API: https://amer-porichoi-studio-api.vercel.app
+
+Demo admin login: `admin@smartworkforce.io` / `Admin@12345`.
