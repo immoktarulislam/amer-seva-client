@@ -286,3 +286,5 @@ export interface PaginationMeta {
   limit: number;
   totalPages: number;
 }
+
+export * from "./attendance-report";
