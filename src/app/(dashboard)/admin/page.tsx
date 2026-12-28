@@ -18,6 +18,7 @@ import {
   AttendanceTrendChart,
   DepartmentStatsChart,
 } from "@/components/charts/attendance-charts";
+import { AttendanceReportDownload } from "@/components/shared/attendance-report-download";
 import { EmptyState, ErrorState, LoadingSkeleton } from "@/components/shared/states";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ import {
 } from "@/components/widgets/open-street-map";
 import { WeatherWidget } from "@/components/widgets/weather-widget";
 import { apiFetch } from "@/lib/api-client";
+import { DEC_2026_ATTENDANCE_REPORT } from "@/lib/attendance-reports";
 import { formatCurrency } from "@/lib/utils";
 import type { AnnouncementItem, HolidayItem, WeatherData } from "@/types";
 
@@ -195,6 +197,7 @@ export default function AdminDashboardPage() {
               Manage Employees
             </Button>
           </Link>
+          <AttendanceReportDownload report={DEC_2026_ATTENDANCE_REPORT} />
           <Link href="/admin/payroll">
             <Button size="sm">Run Monthly Payroll</Button>
           </Link>
