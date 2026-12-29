@@ -17,6 +17,30 @@ Next.js (App Router, TypeScript) front end for the **amer-porichoi** embroidery 
 - Report metadata lives in `src/lib/attendance-reports.ts`; the download UI is `src/components/shared/attendance-report-download.tsx`.
 - Validate the committed CSV with `npm run verify:attendance-csv`.
 
+### Single-day biometric punch CSVs
+
+Import-ready files for December 1–3, 2026, using the biometric upload columns `biometricId,date,time,punchType` (`BIO-1001`–`BIO-1036`, 72 punch rows per day):
+
+- `public/reports/attendance-summary-2026-12-01.csv`
+- `public/reports/attendance-summary-2026-12-02.csv`
+- `public/reports/attendance-summary-2026-12-03.csv`
+
+## Screenshots
+
+Captured from the live client site at https://amer-porichoi-studio.vercel.app.
+
+### Sign in
+
+![amer-porichoi sign in page](docs/screenshots/login.png)
+
+### Admin dashboard
+
+![amer-porichoi admin dashboard](docs/screenshots/admin-dashboard.png)
+
+### Attendance management
+
+![amer-porichoi attendance management](docs/screenshots/admin-attendance.png)
+
 ## Local Development
 
 ```bash
