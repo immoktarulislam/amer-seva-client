@@ -35,6 +35,19 @@ Import-ready files for December 1–3, December 7–9, and December 10–12, 202
 
 Captured from the live client site at https://amer-porichoi-studio.vercel.app.
 
+### 30-second client site walkthrough
+
+[![Watch the 30-second client site walkthrough](docs/screenshots/admin-dashboard.png)](docs/videos/client-site-demo.mp4)
+
+<video controls muted playsinline width="100%" poster="docs/screenshots/admin-dashboard.png">
+  <source src="docs/videos/client-site-demo.mp4" type="video/mp4" />
+  <a href="docs/videos/client-site-demo.mp4">Watch the 30-second client site walkthrough</a>
+</video>
+
+_Covers sign-in, admin dashboard, attendance management, biometric CSV import, employees, and payroll._
+
+Video file: `docs/videos/client-site-demo.mp4` (30 seconds, 1440×900, H.264 MP4).
+
 ### Sign in
 
 ![amer-porichoi sign in page](docs/screenshots/login.png)
