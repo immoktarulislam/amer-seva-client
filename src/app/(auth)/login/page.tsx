@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { signIn, useSession } from "@/lib/auth-client";
 
 const DEMO_ACCOUNTS = [
@@ -167,11 +168,10 @@ export default function LoginPage() {
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
                   <Lock className="h-4 w-4 absolute left-3 top-2.5 text-[hsl(var(--muted-foreground))]" />
-                  <Input
+                  <PasswordInput
                     ref={passwordRef}
                     id="password"
                     name="password"
-                    type="password"
                     required
                     autoComplete="current-password"
                     placeholder="••••••••"

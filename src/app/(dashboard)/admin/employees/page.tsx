@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label, Select } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import {
   Table,
   TableBody,
@@ -398,8 +399,7 @@ export default function AdminEmployeesPage() {
           </div>
           <div className="space-y-1">
             <Label>Initial Password (min 8 chars)</Label>
-            <Input
-              type="password"
+            <PasswordInput
               placeholder="Auto-generated if blank"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
