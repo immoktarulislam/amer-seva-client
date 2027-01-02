@@ -19,7 +19,7 @@ Next.js (App Router, TypeScript) front end for the **amer-porichoi** embroidery 
 
 ### Single-day biometric punch CSVs
 
-Import-ready files for December 1–3, December 7–9, and December 10–12, 2026, using the biometric upload columns `biometricId,date,time,punchType` (`BIO-1001`–`BIO-1036`, 72 punch rows per day):
+Import-ready files for December 1–3, December 7–12, December 14–18, and December 28–31, 2026, using the biometric upload columns `biometricId,date,time,punchType` (`BIO-1001`–`BIO-1036`, 72 punch rows per day):
 
 - `public/reports/attendance-summary-2026-12-01.csv`
 - `public/reports/attendance-summary-2026-12-02.csv`
@@ -30,6 +30,15 @@ Import-ready files for December 1–3, December 7–9, and December 10–12, 202
 - `public/reports/attendance-summary-2026-12-10.csv`
 - `public/reports/attendance-summary-2026-12-11.csv`
 - `public/reports/attendance-summary-2026-12-12.csv`
+- `public/reports/attendance-summary-2026-12-14.csv`
+- `public/reports/attendance-summary-2026-12-15.csv`
+- `public/reports/attendance-summary-2026-12-16.csv`
+- `public/reports/attendance-summary-2026-12-17.csv`
+- `public/reports/attendance-summary-2026-12-18.csv`
+- `public/reports/attendance-summary-2026-12-28.csv`
+- `public/reports/attendance-summary-2026-12-29.csv`
+- `public/reports/attendance-summary-2026-12-30.csv`
+- `public/reports/attendance-summary-2026-12-31.csv`
 
 ## Screenshots
 
